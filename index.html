@@ -13,6 +13,7 @@
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
     <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js" defer></script>
 
     <style>
       * {
@@ -339,6 +340,10 @@
       <!-- Motion design -->
     <link rel="stylesheet" href="loader.css" />
     <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="showcase.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <link rel="stylesheet" href="circles.css" />
+    <link rel="stylesheet" href="logoanim.css" />
   </head>
 
   <body class="bg-black text-white">
@@ -392,49 +397,98 @@
       </div>
     </header>
 
-    <!-- ===== HERO SECTION ===== -->
-    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4 sm:px-6 bg-black bg-opacity-70">
-      <div class="container mx-auto max-w-7xl">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+    <!-- ===== HERO SECTION : cartes minutées (hero.css / hero.js) ===== -->
+    <!-- Pour ajouter ou modifier un rôle : un bloc .hs-bg de plus (photo + data-*). -->
+    <section id="home" class="hs-hero" data-hero aria-roledescription="carrousel" aria-label="Mes rôles">
+      <div class="hs-bgs">
+        <div class="hs-bg is-active" data-pos="center 35%"
+          data-label="Consultant junior" data-sub="Audit &amp; sécurité SI"
+          data-kicker="Audit &amp; sécurité des SI — SISBM"
+          data-title1="Consultant junior" data-title2="Cybersécurité &amp; SI"
+          data-desc="Spécialisé en sécurité des systèmes d'information, SOC, pentest Web &amp; API et administration réseau. Certifié EHE, formé CCNA, RHCSA et Security+.">
+          <img src="profile.jpg" alt="" />
+        </div>
+        <div class="hs-bg" data-pos="40% 40%"
+          data-label="Admin réseau" data-sub="SISBM · DIFIN SA"
+          data-kicker="SISBM · DIFIN SA — Abidjan"
+          data-title1="Administrateur" data-title2="Réseau"
+          data-desc="Refonte du réseau de DIFIN SA : routage, commutation, VLAN et Wi-Fi, virtualisation Proxmox VE et sauvegarde Veeam pour la continuité d'activité.">
+          <img src="image/hero/admin-reseau.jpg" alt="" />
+        </div>
+        <div class="hs-bg" data-pos="68% center"
+          data-label="Fondateur" data-sub="TETRA SECURITY CI"
+          data-kicker="Entrepreneur — Côte d'Ivoire"
+          data-title1="Fondateur" data-title2="Tetra Security CI"
+          data-desc="Vidéosurveillance, réseau et cybersécurité pour les entreprises et les particuliers, partout en Côte d'Ivoire : étude, installation, test et suivi.">
+          <img src="image/hero/fondateur-tetra.jpg" alt="" />
+        </div>
+        <div class="hs-bg" data-pos="center 30%"
+          data-label="Technicien vidéo" data-sub="Terrain"
+          data-kicker="Installation sur le terrain"
+          data-title1="Technicien" data-title2="Vidéosurveillance"
+          data-desc="Pose et paramétrage de caméras et de points d'accès Wi-Fi, dont l'Université Polytechnique de San Pedro (USP), avec maintenance et supervision."
+          >
+          <img src="image/hero/videosurveillance.jpg" alt="" />
+        </div>
+        <div class="hs-bg" data-pos="center 55%"
+          data-label="Développeur web" data-sub="Sites & applications"
+          data-kicker="Sites vitrines & applications de gestion"
+          data-title1="Développeur" data-title2="Web"
+          data-desc="Conception et mise en ligne de sites et d'applications : SISBM, TETRA SECURITY CI, Ponts-Bascules Zone K, Maquis Stock &amp; Caisse.">
+          <img src="image/hero/dev-web.jpg" alt="" />
+        </div>
+        <div class="hs-bg" data-pos="68% center"
+          data-label="Formateur" data-sub="Cybersécurité"
+          data-kicker="Code Codeur · Tetra Security CI"
+          data-title1="Formateur" data-title2="Cybersécurité"
+          data-desc="Formations en hacking éthique et test d'intrusion web &amp; réseau, en présentiel et en ligne : supports de cours, travaux pratiques et évaluations.">
+          <img src="image/hero/formateur.jpg" alt="" />
+        </div>
+      </div>
+      <div class="hs-shade" aria-hidden="true"></div>
 
-          <div class="w-full md:w-1/2 text-center md:text-left hero-text">
-            <div class="cyber-badge">
-              <span class="dot"></span>
-              Disponible pour missions & collaborations
-            </div>
-            <h2 class="text-lg sm:text-xl md:text-2xl text-gray-300 mb-2">Bonjour, moi c'est</h2>
-            <h1 class="animated-text text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-3 break-words">
-              Ouattara Yacouba Stephane
-            </h1>
-            <p class="text-orange-500 text-base sm:text-lg font-semibold mb-2">
-              Consultant junior en cybersécurité &amp; SI 
-            </p>
-            <p class="text-gray-300 text-sm sm:text-base mb-8 leading-relaxed">
-              Spécialisé en sécurité des systèmes d'information, SOC, pentest et administration réseau. 
-              Formateur certifié en cybersécurité &amp; hacking éthique.
-            </p>
-            <div class="flex flex-wrap gap-3 justify-center md:justify-start mb-8">
-              <span class="cert-badge"><i class="fas fa-shield-alt"></i> EHE</span>
-              <span class="cert-badge"><i class="fas fa-shield-alt"></i> CompTIA Security+</span>
-              <span class="cert-badge"><i class="fas fa-user-secret"></i> CEH — EC-Council</span>
-              <span class="cert-badge"><i class="fas fa-network-wired"></i> CCNA</span>
-              <span class="cert-badge"><i class="fab fa-redhat"></i> RHCSA</span>
-              <span class="cert-badge"><i class="fas fa-user-shield"></i> CISSP</span>
-              <span class="cert-badge"><i class="fab fa-google"></i> Google Cloud</span>
-              <span class="cert-badge"><i class="fab fa-linux"></i> Linux</span>
-              <span class="cert-badge"><i class="fas fa-robot"></i> ChatGPT</span>
-            </div>
-            <a href="image/CV  Ouattara Yacouba Stephane - Consultant junior en  SI, Réseaux & Cybersécurité (3).pdf" download target="_blank"
-              class="inline-block bg-gradient-to-r from-orange-600 to-red-600 text-white px-6 py-3 rounded-lg hover:from-orange-700 hover:to-red-700 transition-all duration-300 shadow-lg hover:shadow-xl">
-              Télécharger mon CV
+      <div class="hs-content">
+        <div class="hs-text">
+          <div class="cyber-badge">
+            <span class="dot"></span>
+            Disponible pour missions &amp; collaborations
+          </div>
+          <p class="hs-hello">Bonjour, moi c'est</p>
+          <h1 class="hs-name animated-text">Ouattara Yacouba Stephane</h1>
+          <p class="hs-kicker"><span class="hs-roll" data-hs-kicker><span>Audit &amp; sécurité des SI — SISBM</span></span></p>
+          <h2 class="hs-title">
+            <span class="hs-line hs-roll" data-hs-line1><span>Consultant junior</span></span>
+            <span class="hs-line hs-roll" data-hs-line2><span>Cybersécurité &amp; SI</span></span>
+          </h2>
+          <p class="hs-desc" data-hs-desc></p>
+          <div class="hs-actions">
+            <a href="image/CV  Ouattara Yacouba Stephane - Consultant junior en  SI, Réseaux & Cybersécurité (3).pdf" download target="_blank" class="hs-btn hs-btn-primary">
+              <i class="fas fa-download"></i> Télécharger mon CV
             </a>
+            <a href="#projects" class="hs-btn hs-btn-ghost">Voir mes projets <i class="fas fa-arrow-right"></i></a>
           </div>
+          <div class="hs-certs">
+            <span class="cert-badge"><i class="fas fa-shield-alt"></i> EHE</span>
+            <span class="cert-badge"><i class="fas fa-shield-alt"></i> CompTIA Security+</span>
+            <span class="cert-badge"><i class="fas fa-user-secret"></i> CEH — EC-Council</span>
+            <span class="cert-badge"><i class="fas fa-network-wired"></i> CCNA</span>
+            <span class="cert-badge"><i class="fab fa-redhat"></i> RHCSA</span>
+            <span class="cert-badge"><i class="fas fa-user-shield"></i> CISSP</span>
+            <span class="cert-badge"><i class="fab fa-google"></i> Google Cloud</span>
+            <span class="cert-badge"><i class="fab fa-linux"></i> Linux</span>
+            <span class="cert-badge"><i class="fas fa-robot"></i> ChatGPT</span>
+          </div>
+          <span class="sr-only" aria-live="polite" data-hs-live></span>
+        </div>
+      </div>
 
-          <div class="w-full md:w-1/2 flex justify-center hero-image">
-            <div class="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full border-4 border-orange-500 overflow-hidden shadow-2xl floating">
-              <img src="profile.jpg" alt="Ouattara Yacouba Stéphane" class="w-full h-full object-cover" />
-            </div>
-          </div>
+      <div class="hs-dock">
+        <div class="hs-cards" aria-label="Rôles suivants"></div>
+        <div class="hs-controls">
+          <button type="button" class="hs-arrow" data-hs-prev aria-label="Rôle précédent"><i class="fas fa-chevron-left"></i></button>
+          <button type="button" class="hs-arrow" data-hs-next aria-label="Rôle suivant"><i class="fas fa-chevron-right"></i></button>
+          <div class="hs-track" aria-hidden="true"><div class="hs-fill"></div></div>
+          <div class="hs-num" aria-hidden="true"><span class="hs-roll" data-hs-num><span>01</span></span></div>
         </div>
       </div>
     </section>
@@ -637,7 +691,12 @@
     </section>
 
     <!-- ===== EXPERIENCE & FORMATION ===== -->
-    <section id="experience" class="py-20 bg-black bg-opacity-70">
+    <section id="experience" class="py-20 lg-section">
+      <!-- Logo animé en fond (logoanim.css) -->
+      <div class="lg-bg" aria-hidden="true"><div class="lg-sticky">
+        <div class="lg-box"></div>
+        <div class="lg-word"><span class="lg-eye"><i class="lg-pupil"></i></span><span class="lg-l" style="--i:0">u</span><span class="lg-l" style="--i:1">a</span><span class="lg-l" style="--i:2">t</span><span class="lg-l" style="--i:3">t</span><span class="lg-l" style="--i:4">a</span><span class="lg-l" style="--i:5">r</span><span class="lg-l" style="--i:6">a</span><span class="lg-chev">›</span></div>
+      </div></div>
       <div class="container mx-auto px-6">
         <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 section-title">
           <span>Expérience & Formation</span>
@@ -1067,7 +1126,9 @@
     </section>
 
     <!-- ===== AUTRES COMPÉTENCES ===== -->
-    <section id="other-skills" class="py-20 bg-black bg-opacity-70">
+    <section id="other-skills" class="py-20 cm-section">
+      <!-- Fond animé « Circles in motion » (circles.css) -->
+      <div class="cm-bg" aria-hidden="true"><i class="cm-s cm-s1"></i><i class="cm-s cm-s2"></i><i class="cm-s cm-s3"></i><i class="cm-s cm-s4"></i></div>
       <div class="container mx-auto px-6">
         <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 section-title">
           <span>Autres Compétences</span>
@@ -1100,6 +1161,74 @@
     <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 section-title">
       <span class="border-b-4 border-orange-600 pb-2">Projets Réalisés</span>
     </h2>
+
+    <!-- ===== VITRINE ANIMÉE (showcase.css / showcase.js) ===== -->
+    <!-- Pour ajouter un projet : un bouton .showcase-tab de plus, avec sa capture pleine page dans image/showcase/ -->
+    <div class="showcase" data-showcase>
+      <div class="showcase-tabs" role="tablist" aria-label="Projets en vitrine">
+        <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+          data-src="image/showcase/tetra.jpg"
+          data-href="https://tetrasecurityci.sisbm-ci.com/"
+          data-kicker="Site vitrine · 2026"
+          data-title="TETRA SECURITY CI"
+          data-desc="Site d'une entreprise de vidéosurveillance, réseau et cybersécurité à Abidjan : cinq métiers, simulateur interactif de placement de caméras (zones couvertes, angles morts, budget), réalisations terrain, équipe et demande de devis."
+          data-tags="Site vitrine|Simulateur caméras|Devis en ligne|Responsive">
+          TETRA SECURITY CI<span class="sc-tab-progress"></span>
+        </button>
+        <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+          data-src="image/showcase/sisbm.jpg"
+          data-href="https://sisbm-ci.com/"
+          data-kicker="Site officiel · 2026"
+          data-title="SISBM"
+          data-desc="Site officiel de SISBM : domaines d'expertise (audit et cybersécurité, sécurité électronique, BTP, mobilité), catalogue de formations, témoignages et partenaires. Mis en ligne sur LWS avec SEO et Google Search Console."
+          data-tags="HTML · CSS · JS|SEO|Search Console|LWS">
+          SISBM<span class="sc-tab-progress"></span>
+        </button>
+        <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+          data-src="image/showcase/zonek.jpg"
+          data-href="https://zonek.sisbm-ci.com/"
+          data-kicker="Application web · 2026"
+          data-title="Ponts-Bascules Zone K"
+          data-desc="Application de gestion de pont-bascule (Zone K — Sassandra · Niapidou) : trésorerie, achats de fèves et charges suivis en temps réel, avec un accès réservé au personnel autorisé."
+          data-tags="Web app|Gestion|Authentification">
+          Ponts-Bascules Zone K<span class="sc-tab-progress"></span>
+        </button>
+        <button type="button" class="showcase-tab" role="tab" aria-selected="false"
+          data-src="image/showcase/gstock.jpg"
+          data-href="https://gstock.sisbm-ci.com/index-v2.html"
+          data-kicker="Application web · 2026"
+          data-title="Maquis Stock & Caisse"
+          data-desc="Gestion de stock, caisse et ventes pour un maquis : comptes caissières, suivi du chiffre d'affaires, alertes de stock et tableau de bord administrateur."
+          data-tags="Gestion de stock|Caisse|Tableau de bord">
+          Maquis Stock & Caisse<span class="sc-tab-progress"></span>
+        </button>
+      </div>
+
+      <div class="showcase-layout">
+        <div class="showcase-stage">
+          <div class="showcase-frame">
+            <div class="showcase-bar" aria-hidden="true">
+              <span class="showcase-dots"><i></i><i></i><i></i></span>
+              <span class="showcase-url">tetrasecurityci.sisbm-ci.com</span>
+            </div>
+            <div class="showcase-viewport">
+              <img class="showcase-shot" alt="" draggable="false" />
+              <span class="showcase-state" aria-hidden="true">⏸ En pause</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-info" aria-live="polite">
+          <span class="showcase-kicker">Site vitrine · 2026</span>
+          <h3 class="showcase-title">TETRA SECURITY CI</h3>
+          <p class="showcase-desc"></p>
+          <div class="showcase-tags"></div>
+          <a class="showcase-link" href="https://tetrasecurityci.sisbm-ci.com/" target="_blank" rel="noopener noreferrer">
+            Voir le site <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
 
@@ -1253,6 +1382,50 @@
         </div>
       </div>
 
+
+      <!-- PROJET : TETRA SECURITY CI -->
+      <a href="https://tetrasecurityci.sisbm-ci.com/" target="_blank" rel="noopener noreferrer" class="block">
+        <div class="project-card bg-gradient-to-br from-black to-gray-900 rounded-xl border border-gray-800 shadow-lg overflow-hidden h-full">
+          <div class="w-full h-44 overflow-hidden">
+            <img
+              src="image/tetra.jpg"
+              alt="Site TETRA SECURITY CI"
+              loading="lazy"
+              class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+            />
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <i class="fas fa-video text-orange-600 text-xl"></i>
+              <h3 class="text-xl font-semibold text-white">TETRA SECURITY CI</h3>
+            </div>
+            <p class="text-gray-300 mb-4">Site vitrine d'une entreprise de vidéosurveillance, réseau et cybersécurité à Abidjan : services, réalisations, demande de devis et simulateur interactif de placement de caméras (zones couvertes, angles morts, estimation du matériel et du budget).</p>
+            <span class="inline-block project-tag-web text-white px-3 py-1 rounded-full text-sm">Site vitrine · Simulateur · Devis</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PROJET : PONTS-BASCULES ZONE K -->
+      <a href="https://zonek.sisbm-ci.com/" target="_blank" rel="noopener noreferrer" class="block">
+        <div class="project-card bg-gradient-to-br from-black to-gray-900 rounded-xl border border-gray-800 shadow-lg overflow-hidden h-full">
+          <div class="w-full h-44 overflow-hidden">
+            <img
+              src="image/zonek.png"
+              alt="Application Ponts-Bascules Zone K"
+              loading="lazy"
+              class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+            />
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <i class="fas fa-weight-hanging text-orange-600 text-xl"></i>
+              <h3 class="text-xl font-semibold text-white">Ponts-Bascules Zone K</h3>
+            </div>
+            <p class="text-gray-300 mb-4">Application web de gestion de pont-bascule (Zone K — Sassandra · Niapidou) : suivi en temps réel de la trésorerie, des achats de fèves et des charges, avec accès sécurisé réservé au personnel autorisé.</p>
+            <span class="inline-block project-tag-web text-white px-3 py-1 rounded-full text-sm">Web app · Gestion · Authentification</span>
+          </div>
+        </div>
+      </a>
 
       <!-- PROJET : MAQUIS STOCK & CAISSE -->
       <a href="https://gstock.sisbm-ci.com/index-v2.html" target="_blank" rel="noopener noreferrer" class="block">
@@ -1530,7 +1703,6 @@
           sr.reveal(".timeline-item", { origin: "right", distance: "100px", interval: 250, duration: 800 });
           sr.reveal(".skill-item", { origin: "left", distance: "60px", interval: 150, duration: 600 });
           sr.reveal(".other-skill-card", { origin: "bottom", distance: "80px", interval: 200, duration: 700 });
-          sr.reveal(".project-card", { origin: "top", distance: "80px", interval: 250, duration: 700 });
           sr.reveal(".company-card-enhanced", { origin: "bottom", distance: "100px", interval: 300, duration: 800 });
           sr.reveal(".contact-info", { origin: "left", distance: "100px", duration: 800 });
           sr.reveal(".contact-form", { origin: "right", distance: "100px", duration: 800, delay: 200 });
@@ -1545,7 +1717,6 @@
           sr.reveal(".timeline-item", { interval: 200 });
           sr.reveal(".skill-item", { interval: 100 });
           sr.reveal(".other-skill-card", { interval: 150 });
-          sr.reveal(".project-card", { interval: 200 });
           sr.reveal(".company-card-enhanced", { interval: 250 });
           sr.reveal(".contact-info", { origin: "left" });
           sr.reveal(".contact-form", { origin: "right", delay: 200 });
@@ -1574,7 +1745,7 @@
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("animate-in"); });
       }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-      document.querySelectorAll(".skill-card, .project-card, .company-card-enhanced, .stat-card").forEach(el => observer.observe(el));
+      document.querySelectorAll(".skill-card, .company-card-enhanced, .stat-card").forEach(el => observer.observe(el));
 
       // Compteurs stats
       const animateCounters = () => {
@@ -1655,5 +1826,7 @@
       input:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.3); }
     </style>
       <script src="motion.js" defer></script>
+      <script src="showcase.js" defer></script>
+      <script src="hero.js" defer></script>
   </body>
 </html>

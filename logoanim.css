@@ -1,0 +1,140 @@
+/* ==========================================================
+   logoanim.css — logo animé en fond (section Expérience & Formation)
+   L'icône (le « O » orange en œil qui regarde autour) s'agrandit
+   jusqu'à remplir le fond, « uattara » s'écrit lettre par lettre,
+   un chevron apparaît, puis tout se replie en icône. Boucle de 6 s.
+   Le calque est fixe à l'écran mais découpé aux limites de la section
+   (clip-path) : il reste centré pendant tout le défilement de la section.
+   ========================================================== */
+
+.lg-section {
+  position: relative;
+  isolation: isolate;
+  background: #070914;
+}
+.lg-section > .container { position: relative; z-index: 1; }
+
+.lg-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: inset(0);
+}
+.lg-sticky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* --- l'icône qui devient le fond --- */
+.lg-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24vmin;
+  height: 24vmin;
+  border-radius: 5.5vmin;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(145deg, #18215c, #0e1440);
+  box-shadow: 0 2vmin 5vmin rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
+  animation: lg-box 6s cubic-bezier(.7, 0, .2, 1) infinite;
+}
+@keyframes lg-box {
+  0%, 27%  { width: 24vmin; height: 24vmin; border-radius: 5.5vmin; }
+  31%      { width: 30vmin; height: 26vmin; border-radius: 4vmin; }
+  37%, 79% { width: 101%;   height: 101%;   border-radius: 0; }
+  86%      { width: 26vmin; height: 26vmin; border-radius: 5.5vmin; }
+  90%, 100% { width: 24vmin; height: 24vmin; border-radius: 5.5vmin; }
+}
+
+/* --- le mot « Ouattara » --- */
+.lg-word {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13vmin;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, .92);
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+/* le « O » est un œil : anneau orange + pupille */
+.lg-eye {
+  position: relative;
+  display: inline-block;
+  width: .72em;
+  height: .72em;
+  border: .15em solid #f97316;
+  border-radius: 50%;
+  box-sizing: border-box;
+  align-self: center;
+  margin-right: .03em;
+  animation: lg-blink 6s infinite;
+}
+.lg-pupil {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: .2em;
+  height: .2em;
+  margin: -.1em 0 0 -.1em;
+  border-radius: 50%;
+  background: #fff;
+  animation: lg-look 6s cubic-bezier(.6, 0, .3, 1) infinite;
+}
+@keyframes lg-look {
+  0%, 4%    { transform: translate(0, 0); }
+  8%, 13%   { transform: translate(-.11em, .02em); }
+  17%, 22%  { transform: translate(.11em, -.04em); }
+  26%, 30%  { transform: translate(0, -.1em); }
+  36%, 46%  { transform: translate(0, 0); }
+  52%, 76%  { transform: translate(.1em, .01em); }   /* regarde le texte */
+  84%, 90%  { transform: translate(0, 0); }
+  94%, 100% { transform: translate(-.08em, .05em); }
+}
+@keyframes lg-blink {
+  0%, 19%, 21.5%, 92%, 94.5%, 100% { transform: scaleY(1); }
+  20.2%, 93.2% { transform: scaleY(.12); }
+}
+
+/* lettres qui s'écrivent une à une (décalage via --i) */
+.lg-l {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  animation: lg-letter 6s cubic-bezier(.2, .7, .2, 1) infinite;
+  animation-delay: calc(var(--i) * 70ms);
+}
+@keyframes lg-letter {
+  0%, 38%   { max-width: 0;    opacity: 0; transform: translateY(.35em); }
+  45%, 76%  { max-width: .8em; opacity: 1; transform: none; }
+  82%, 100% { max-width: 0;    opacity: 0; transform: translateY(-.2em); }
+}
+
+/* chevron final (comme le « k » de l'original) */
+.lg-chev {
+  display: inline-block;
+  color: #f97316;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform-origin: 30% 60%;
+  animation: lg-chev 6s cubic-bezier(.2, .7, .2, 1) infinite;
+}
+@keyframes lg-chev {
+  0%, 52%   { max-width: 0;     opacity: 0; transform: scale(.2) rotate(-90deg); }
+  58%       { max-width: .55em; opacity: 1; transform: scale(1.25) rotate(0); }
+  62%, 76%  { max-width: .55em; opacity: 1; transform: scale(1); }
+  82%, 100% { max-width: 0;     opacity: 0; transform: scale(.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-box, .lg-eye, .lg-pupil, .lg-l, .lg-chev { animation-play-state: paused; animation-delay: -3.6s; }
+}

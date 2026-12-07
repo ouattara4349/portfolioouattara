@@ -1,0 +1,219 @@
+/* ==========================================================
+   showcase.css — vitrine animée des projets
+   Le site défile seul dans un cadre arrondi, section par section,
+   avec une pause sur chacune, puis passe au projet suivant.
+   ========================================================== */
+
+.showcase {
+  --sc-orange: #ea580c;
+  --sc-radius: 22px;
+  margin: 0 auto 4.5rem;
+  max-width: 1180px;
+}
+
+/* ---------- Onglets ---------- */
+.showcase-tabs {
+  display: flex;
+  gap: .5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+.showcase-tab {
+  position: relative;
+  overflow: hidden;
+  padding: .55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .04);
+  color: #d1d5db;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .3s, border-color .3s, background .3s, transform .3s;
+}
+.showcase-tab:hover { color: #fff; border-color: rgba(234, 88, 12, .6); transform: translateY(-1px); }
+.showcase-tab:focus-visible { outline: 2px solid var(--sc-orange); outline-offset: 3px; }
+.showcase-tab.is-active {
+  color: #fff;
+  border-color: var(--sc-orange);
+  background: rgba(234, 88, 12, .14);
+}
+/* barre de progression du projet en cours, dans l'onglet actif */
+.showcase-tab .sc-tab-progress {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--sc-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ---------- Mise en page ---------- */
+.showcase-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .showcase-layout { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 3rem; }
+}
+
+/* ---------- Scène + cadre ---------- */
+.showcase-stage {
+  position: relative;
+  padding: clamp(14px, 3vw, 34px);
+  border-radius: calc(var(--sc-radius) + 12px);
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(234, 88, 12, .16), transparent 60%),
+    linear-gradient(160deg, #1b1d22, #0d0e11);
+  border: 1px solid rgba(255, 255, 255, .06);
+  perspective: 1400px;
+}
+.showcase-frame {
+  position: relative;
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 40px 80px -30px rgba(0, 0, 0, .85),
+    0 18px 36px -18px rgba(0, 0, 0, .6),
+    0 0 0 1px rgba(255, 255, 255, .08);
+  /* entrée à l'écran */
+  opacity: 0;
+  transform: translateY(48px) rotateX(10deg) scale(.96);
+  transform-origin: 50% 100%;
+  transition: opacity 1s cubic-bezier(.2, .7, .2, 1), transform 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+.showcase.is-in .showcase-frame { opacity: 1; transform: none; }
+
+/* barre façon navigateur */
+.showcase-bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  height: 34px;
+  padding: 0 14px;
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+}
+.showcase-dots { display: flex; gap: 6px; }
+.showcase-dots i { width: 10px; height: 10px; border-radius: 50%; background: #d1d5db; display: block; }
+.showcase-dots i:nth-child(1) { background: #f87171; }
+.showcase-dots i:nth-child(2) { background: #fbbf24; }
+.showcase-dots i:nth-child(3) { background: #34d399; }
+.showcase-url {
+  flex: 1;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
+  font-size: .72rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* fenêtre dans laquelle la capture pleine page défile */
+.showcase-viewport {
+  position: relative;
+  aspect-ratio: 16 / 9.4;
+  overflow: hidden;
+  background: #0b0c0f;
+}
+.showcase-shot {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  transition: opacity .35s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.showcase-shot.is-hidden { opacity: 0; }
+
+/* transition entre deux projets */
+.showcase-frame.is-switching .showcase-viewport { animation: sc-switch .9s cubic-bezier(.2, .7, .2, 1); }
+@keyframes sc-switch {
+  0%   { transform: scale(.985); filter: blur(4px); }
+  100% { transform: none;        filter: none; }
+}
+
+/* indicateur discret de lecture / pause */
+.showcase-state {
+  position: absolute;
+  right: 12px; bottom: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, .72);
+  color: #fff;
+  font-size: .7rem;
+  letter-spacing: .02em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+}
+.showcase.is-paused .showcase-state { opacity: 1; transform: none; }
+
+/* ---------- Panneau d'informations ---------- */
+.showcase-info { color: #d1d5db; }
+.showcase-kicker {
+  display: inline-block;
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sc-orange);
+  font-weight: 700;
+  margin-bottom: .75rem;
+}
+.showcase-title { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+.showcase-desc { line-height: 1.7; margin-bottom: 1.25rem; }
+.showcase-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
+.showcase-tags span {
+  font-size: .78rem;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 88, 12, .45);
+  color: #fdba74;
+  background: rgba(234, 88, 12, .08);
+}
+.showcase-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ea580c, #dc2626);
+  color: #fff;
+  font-weight: 600;
+  transition: transform .3s, box-shadow .3s;
+}
+.showcase-link:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -10px rgba(234, 88, 12, .8); }
+
+/* changement de texte : apparition en cascade */
+.showcase-info > * { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.showcase-info.is-leaving > * { opacity: 0; transform: translateY(14px); }
+.showcase-info > *:nth-child(2) { transition-delay: .05s; }
+.showcase-info > *:nth-child(3) { transition-delay: .1s; }
+.showcase-info > *:nth-child(4) { transition-delay: .15s; }
+.showcase-info > *:nth-child(5) { transition-delay: .2s; }
+
+/* ---------- Mouvement réduit : pas de défilement auto, défilement manuel ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .showcase-frame { opacity: 1; transform: none; transition: none; }
+  .showcase-viewport { overflow-y: auto; }
+  .showcase-shot { position: static; transition: none; }
+  .showcase-frame.is-switching .showcase-viewport { animation: none; }
+  .showcase-info > * { transition: none; }
+}

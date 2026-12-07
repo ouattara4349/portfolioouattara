@@ -296,7 +296,47 @@
     once(certs, (el) => el.classList.remove("m-wait"), { threshold: 0.15 });
   });
 
-  /* ---------- 6. Barres de compétences : se remplissent quand on les voit ---------- */
+  /* ---------- 6. Apparition des projets avec Anime.js ---------- */
+  safe("project-cards", () => {
+    const cards = $$("#projects .project-card");
+    if (!cards.length || reduce) return;
+
+    const anime = window.anime;
+    if (!anime || typeof anime.animate !== "function") {
+      console.warn("[motion] Anime.js unavailable; using the CSS project reveal.");
+      once(cards, (card) => card.classList.add("animate-in"), { threshold: 0.12 });
+      return;
+    }
+
+    const grid = $("#projects .projects-grid");
+    const columns = grid ? getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length : 1;
+    cards.forEach((card, index) => {
+      card.classList.add("m-project-pending");
+      once([card], () => {
+        const cleanUp = () => {
+          card.classList.remove("m-project-pending");
+          card.style.removeProperty("opacity");
+          card.style.removeProperty("transform");
+        };
+        try {
+          anime.animate(card, {
+            opacity: [0, 1],
+            y: [72, 0],
+            scale: [0.93, 1],
+            delay: (index % columns) * 160,
+            duration: 1000,
+            ease: "outBack",
+            onComplete: cleanUp,
+          });
+        } catch (error) {
+          cleanUp();
+          console.error("[motion] Anime.js failed to animate a project card.", error);
+        }
+      }, { threshold: 0.12 });
+    });
+  });
+
+  /* ---------- 7. Barres de compétences : se remplissent quand on les voit ---------- */
   safe("bars", () => {
     const bars = $$(".skill-bar-transition");
     if (!hasIO) return;
@@ -308,7 +348,7 @@
     once(bars, (b) => b.classList.add("m-in"), { threshold: 0.5 });
   });
 
-  /* ---------- 7. Effets souris (ordinateur uniquement) ---------- */
+  /* ---------- 8. Effets souris (ordinateur uniquement) ---------- */
   safe("pointer-fx", () => {
     if (!fine || reduce) return;
 
@@ -357,7 +397,7 @@
     });
   });
 
-  /* ---------- 8. Galerie d'affiches : rideau, tilt 3D, parallaxe ---------- */
+  /* ---------- 9. Galerie d'affiches : rideau, tilt 3D, parallaxe ---------- */
   safe("gallery", () => {
     const cards = $$("#design-gallery .design-card");
     if (!cards.length) return;
@@ -397,7 +437,7 @@
     }
   });
 
-  /* ---------- 9. Entreprises collaboratives : dépliage au scroll ---------- */
+  /* ---------- 10. Entreprises collaboratives : dépliage au scroll ---------- */
   safe("companies-fold", () => {
     if (reduce) return;
     const cards = $$("#companies .company-card-enhanced");
@@ -420,24 +460,42 @@
     else addEventListener("load", start, { once: true });
   });
 
-  /* ---------- 10. Curseur personnalisé : petite goutte d'eau ---------- */
+  /* ---------- 11. Curseur personnalisé : point + anneau ---------- */
   safe("cursor-dot", () => {
     if (!fine || reduce) return;
     const dot = document.createElement("div");
     dot.id = "m-dot";
-    document.body.appendChild(dot);
+    const ring = document.createElement("div");
+    ring.id = "m-ring";
+    document.body.append(ring, dot);
     document.body.classList.add("m-cursor-ready");
 
-    let shown = false;
+    // le point suit exactement la souris, l'anneau le rattrape en douceur
+    let mx = -9999, my = -9999, rx = mx, ry = my, raf = 0, shown = false;
+    const follow = () => {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.translate = rx.toFixed(1) + "px " + ry.toFixed(1) + "px";
+      raf = (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) ? requestAnimationFrame(follow) : 0;
+    };
     addEventListener("pointermove", (e) => {
-      dot.style.transform = "translate(" + e.clientX + "px, " + e.clientY + "px) rotate(-45deg)";
-      if (!shown) { dot.classList.add("m-on"); shown = true; }
-      const link = e.target.closest && e.target.closest("a, button, input, textarea, [role='button']");
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      mx = e.clientX; my = e.clientY;
+      dot.style.translate = mx + "px " + my + "px";
+      if (!shown) {
+        rx = mx; ry = my;
+        dot.classList.add("m-on"); ring.classList.add("m-on"); shown = true;
+      }
+      if (!raf) raf = requestAnimationFrame(follow);
+      const link = e.target.closest && e.target.closest("a, button, label, select, [role='button'], [role='tab'], .hs-card, .project-card");
       dot.classList.toggle("m-link", !!link);
+      ring.classList.toggle("m-link", !!link);
     }, { passive: true });
 
-    document.documentElement.addEventListener("pointerleave", () => { dot.classList.remove("m-on"); shown = false; });
-    addEventListener("pointerdown", () => dot.classList.add("m-down"), { passive: true });
-    addEventListener("pointerup", () => dot.classList.remove("m-down"), { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => {
+      dot.classList.remove("m-on"); ring.classList.remove("m-on"); shown = false;
+    });
+    addEventListener("pointerdown", () => ring.classList.add("m-down"), { passive: true });
+    addEventListener("pointerup", () => ring.classList.remove("m-down"), { passive: true });
   });
 })();

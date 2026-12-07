@@ -23,8 +23,8 @@ document.addEventListener("DOMContentLoaded", function() {
     sr.reveal('.about-text', { origin: 'left' });
     sr.reveal('.about-design', { origin: 'right', delay: 400 });
     sr.reveal('.skill', { interval: 200 });
-    sr.reveal('.project-card', { interval: 300 });
 });
+
 
 // Ajoutez à votre script.js
 const themeIcon = document.getElementById("theme-icon");
@@ -204,4 +204,3 @@ document.addEventListener('DOMContentLoaded', function() {
         scale: 0.9
     });
 });
-

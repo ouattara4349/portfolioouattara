@@ -83,6 +83,9 @@ body.is-ready .m-pop.m-pop { opacity: 1; scale: 1; }
 .m-reveal.m-reveal.m-in { opacity: 1; translate: 0 0; scale: 1; filter: none; }
 .fade-in-up.m-wait { animation-play-state: paused; }
 
+/* ---------- Cartes projets animées avec Anime.js ---------- */
+.m-project-pending { opacity: 0; transform: translateY(72px) scale(.93); }
+
 /* ---------- Barres de compétences ---------- */
 .skill-bar-transition.m-bar { width: var(--w) !important; transform: scaleX(0); transform-origin: left;
   transition: transform 1.4s cubic-bezier(.2,.8,.2,1) !important; transition-delay: var(--d, 0ms) !important; }
@@ -230,32 +233,69 @@ body.is-ready .m-pop.m-pop { opacity: 1; scale: 1; }
 }
 
 /* ==========================================================
-   Curseur personnalisé : petite goutte d'eau sur toute la page
+   Curseur personnalisé : point + anneau qui suit avec retard
    ========================================================== */
 body.m-cursor-ready, body.m-cursor-ready a, body.m-cursor-ready button,
 body.m-cursor-ready input, body.m-cursor-ready textarea, body.m-cursor-ready * {
   cursor: none;
 }
-#m-dot {
+/* le texte saisissable garde un curseur texte, plus pratique */
+body.m-cursor-ready input, body.m-cursor-ready textarea { cursor: text; }
+
+#m-dot, #m-ring {
   position: fixed;
   top: 0; left: 0;
-  width: 16px; height: 16px;
-  margin: -8px 0 0 -8px;
   z-index: 10000;
   pointer-events: none;
-  border-radius: 50% 50% 50% 0;
-  background: linear-gradient(135deg, #fb923c, #dc2626);
-  box-shadow: 0 2px 10px rgba(249,115,22,.55), inset -2px -2px 4px rgba(0,0,0,.25), inset 2px 2px 3px rgba(255,255,255,.35);
+  border-radius: 50%;
   opacity: 0;
-  transform: translate(-9999px, -9999px) rotate(-45deg) scale(1);
-  transition: opacity .25s ease, scale .15s ease;
-  will-change: transform;
+  /* position via « translate » (appliqué après « scale ») pour que
+     l'agrandissement au survol ne décale pas le curseur */
+  translate: -9999px -9999px;
+  will-change: translate;
 }
-#m-dot.m-on { opacity: 1; }
-#m-dot.m-down { scale: .7; }
-#m-dot.m-link { scale: 1.6; }
+#m-dot {
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #f97316;
+  transition: opacity .25s ease, scale .2s ease;
+}
+#m-ring {
+  width: 34px; height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid rgba(249, 115, 22, .7);
+  transition: opacity .25s ease, scale .3s cubic-bezier(.2, .7, .2, 1),
+              background-color .3s ease, border-color .3s ease;
+}
+#m-dot.m-on, #m-ring.m-on { opacity: 1; }
+/* survol d'un lien / bouton : l'anneau grossit et se remplit légèrement, le point disparaît */
+#m-ring.m-link { scale: 1.6; background-color: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); }
+#m-dot.m-link { scale: 0; }
+/* clic : l'anneau se resserre */
+#m-ring.m-down { scale: .75; }
+#m-ring.m-link.m-down { scale: 1.3; }
 
 @media (prefers-reduced-motion: reduce) {
   body.m-cursor-ready, body.m-cursor-ready * { cursor: auto; }
-  #m-dot { display: none; }
+  #m-dot, #m-ring { display: none; }
+}
+
+/* ==========================================================
+   Barre de défilement : fine, sombre, curseur orange → rouge
+   ========================================================== */
+/* Chrome, Edge, Safari, Opera */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #070709; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f97316, #dc2626);
+  border-radius: 999px;
+  border: 2px solid #070709;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #fb923c, #ef4444); border-width: 1px; }
+::-webkit-scrollbar-thumb:active { background: #f97316; }
+::-webkit-scrollbar-corner { background: #070709; }
+/* Firefox (qui ne connaît pas ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: #ea580c #070709; }
 }
